@@ -4,9 +4,11 @@ import "dotenv/config";
 export default defineConfig({
   testDir: "./tests",
   reporter: "list",
+  workers: 2,
   use: {
-    baseURL: process.env.TOOLSHOP_URL ?? "https://practicesoftwaretesting.com",
-  },
+  baseURL: process.env.TOOLSHOP_URL ?? "https://practicesoftwaretesting.com",
+  trace: 'on',
+},
   projects: [
     {
       name: "chromium",

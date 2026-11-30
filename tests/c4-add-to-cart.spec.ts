@@ -22,7 +22,7 @@ test('C4 Add a product to a cart', async ({ request }) => {
       `${API_URL}/carts/${cartId}`,
       {
         data: {
-          product_id: '01M8DWWAV5X3E83E1020XMADYR',
+          product_id: '01M8NM2BX3KVKVVX51QRYJP44B',
           quantity: 2,
         },
       },
@@ -39,7 +39,7 @@ test('C4 Add a product to a cart', async ({ request }) => {
 
     expect(cartBody.cart_items).toHaveLength(1);
     expect(cartBody.cart_items[0].product_id).toBe(
-        '01M8DWWAV5X3E83E1020XMADYR',
+        '01M8NM2BX3KVKVVX51QRYJP44B',
     );
     expect(cartBody.cart_items[0].quantity).toBe(2);
 
