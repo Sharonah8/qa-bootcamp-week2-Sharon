@@ -1,10 +1,19 @@
 import { test, expect } from '@playwright/test';
 
 test('homepage displays the correct title', async ({ page }) => {
-  await page.goto('https://practicesoftwaretesting.com/');
+  const response = await page.goto('https://practicesoftwaretesting.com/');
 
-  // Add the title assertion here.
+  // Verify the navigation returned a successful HTTP response
+  expect(response?.ok()).toBeTruthy();
+
+  // Verify we are on the homepage
+  await expect(page).toHaveURL('https://practicesoftwaretesting.com/');
+
+  // Verify the browser title
   await expect(page).toHaveTitle('Practice Software Testing - Toolshop - v5.0');
+
+  // Verify the Toolshop logo is visible
+  await expect(page.locator('svg#Layer_1')).toBeVisible();
 });
 
 test('search finds all products with pliers in the name', async ({ page }) => {
